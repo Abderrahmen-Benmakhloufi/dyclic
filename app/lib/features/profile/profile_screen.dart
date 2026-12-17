@@ -288,7 +288,7 @@ class ProfileScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Profil cognitif & DYS',
+                      'Profil cognitif',
                       style: TextStyle(
                         fontFamily: fontFamily,
                         fontSize: 16,

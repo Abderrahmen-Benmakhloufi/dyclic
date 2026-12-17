@@ -36,7 +36,7 @@ jobs:
       - name: Build Flutter Web
         run: |
           cd app
-          flutter build web --release --base-href "/dyclic/" --no-web-resources-cdn --pwa-strategy=none
+          flutter build web --release --base-href "/dyclic/" --no-web-resources-cdn --pwa-strategy=none --dart-define=GEMINI_API_KEY=${{ secrets.GEMINI_API_KEY }}
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3

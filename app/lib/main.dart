@@ -19,12 +19,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Load .env file (API keys, etc.) with automatic fallback for web hosting where dotfiles are blocked
+  const defineGeminiKey = String.fromEnvironment('GEMINI_API_KEY');
   try {
     await dotenv.load(fileName: '.env');
   } catch (e) {
-    debugPrint('⚠️ .env non chargé depuis le serveur ($e), configuration Supabase par défaut.');
+    debugPrint('⚠️ .env non chargé depuis le serveur ($e), configuration par défaut.');
     dotenv.testLoad(fileInput: '''
-SUPABASE_URL=https://ohllztkenhpxiosekddf.supabase.co
+${defineGeminiKey.isNotEmpty ? 'GEMINI_API_KEY=$defineGeminiKey\n' : ''}SUPABASE_URL=https://ohllztkenhpxiosekddf.supabase.co
 SUPABASE_ANON_KEY=sb_publishable_B_k4K2HFQhOUjcsUVYYpVA_jz4t9kDK
 GOOGLE_WEB_CLIENT_ID=325703599741-45k9eqdd29urb8cidh5q1u64flcp5if6.apps.googleusercontent.com
 ''');

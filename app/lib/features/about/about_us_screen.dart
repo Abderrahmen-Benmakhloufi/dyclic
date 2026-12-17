@@ -12,17 +12,17 @@ import '../reading_settings/reading_settings_sheet.dart';
 class AboutUsScreen extends ConsumerWidget {
   const AboutUsScreen({super.key});
 
-  void _copyContactEmail(BuildContext context) {
-    Clipboard.setData(const ClipboardData(text: 'fostoq.dev@gmail.com'));
+  void _copyContactEmail(BuildContext context, [String email = 'aidelecture@gmail.com']) {
+    Clipboard.setData(ClipboardData(text: email));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Row(
+        content: Row(
           children: [
-            Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
-            SizedBox(width: 10),
+            const Icon(Icons.check_circle_rounded, color: Colors.white, size: 20),
+            const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Email copié : fostoq.dev@gmail.com',
+                'Email copié : $email',
                 style: TextStyle(fontSize: 13.5),
               ),
             ),
@@ -187,7 +187,7 @@ class AboutUsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            'Une application bienveillante conçue pour accompagner l\'apprentissage du français, la lecture et l\'écriture chez tous les élèves, en particulier ceux présentant des troubles DYS.',
+            'Une application bienveillante conçue pour accompagner les apprenants de FLE rencontrant des difficultés de lecture',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: fontFamily,
@@ -290,7 +290,7 @@ class AboutUsScreen extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Text(
-                '4 Contributeurs',
+                '3 Contributeurs',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -377,6 +377,51 @@ class AboutUsScreen extends ConsumerWidget {
                               height: 1.4,
                             ),
                           ),
+                          const SizedBox(height: 8),
+                          InkWell(
+                            onTap: () => _copyContactEmail(context, 'aidelecture@gmail.com'),
+                            borderRadius: BorderRadius.circular(12),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.background,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(color: AppColors.cardBorder),
+                              ),
+                              child: const Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.email_outlined,
+                                    size: 15,
+                                    color: AppColors.primary,
+                                  ),
+                                  SizedBox(width: 8),
+                                  Flexible(
+                                    child: Text(
+                                      'aidelecture@gmail.com',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.textPrimary,
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(width: 6),
+                                  Icon(
+                                    Icons.copy_rounded,
+                                    size: 14,
+                                    color: AppColors.textSecondary,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -440,7 +485,7 @@ class AboutUsScreen extends ConsumerWidget {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  'Accompagnement scientifique & didactique — Validation des protocoles',
+                                  'Accompagnement scientifique & didactique',
                                   style: TextStyle(
                                     fontFamily: fontFamily,
                                     fontSize: 11.5,
@@ -451,39 +496,7 @@ class AboutUsScreen extends ConsumerWidget {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 8),
-                          // Advisor 2
-                          Container(
-                            padding: const EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              color: AppColors.background,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Meftah Samir',
-                                  style: TextStyle(
-                                    fontFamily: fontFamily,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                    color: AppColors.textPrimary,
-                                  ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  'Accompagnement scientifique & adaptations DYS — Suivi cognitif & ergonomie',
-                                  style: TextStyle(
-                                    fontFamily: fontFamily,
-                                    fontSize: 11.5,
-                                    color: AppColors.textSecondary,
-                                    height: 1.35,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+
                         ],
                       ),
                     ),
@@ -538,7 +551,7 @@ class AboutUsScreen extends ConsumerWidget {
                           const SizedBox(height: 8),
                           // Email copy touch pill
                           InkWell(
-                            onTap: () => _copyContactEmail(context),
+                            onTap: () => _copyContactEmail(context, 'fostoq.dev@gmail.com'),
                             borderRadius: BorderRadius.circular(12),
                             child: Container(
                               padding: const EdgeInsets.symmetric(

@@ -6,8 +6,10 @@ class GeminiConfig {
 
   /// The Gemini API key (read from GEMINI_API_KEY in .env or compile-time environment).
   static String get apiKey {
-    final key = dotenv.env['GEMINI_API_KEY'] ??
-        const String.fromEnvironment('GEMINI_API_KEY');
+    const defineKey = String.fromEnvironment('GEMINI_API_KEY');
+    final envKey =
+        dotenv.isInitialized ? (dotenv.env['GEMINI_API_KEY'] ?? '') : '';
+    final key = envKey.trim().isNotEmpty ? envKey.trim() : defineKey.trim();
     if (key.isEmpty || key == 'YOUR_API_KEY_HERE') {
       throw StateError(
         'GEMINI_API_KEY is not set. Add it to app/.env as:\n'

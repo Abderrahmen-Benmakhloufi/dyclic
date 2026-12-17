@@ -1,0 +1,6 @@
+{
+  "name": "Dyclic — Aide à la lecture et à l'écriture",
+  "description": "Assistant pédagogique francophone conçu pour les élèves DYS : lecture adaptée, synthèse vocale mot à mot, simplification FALC, explication de consignes et aide à l'écriture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
