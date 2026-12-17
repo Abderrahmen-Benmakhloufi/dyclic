@@ -146,6 +146,9 @@ $cleanText
 """
 ''';
 
+    GenerativeAIException? lastAiException;
+    String? lastErrorMsg;
+
     for (final modelName in GeminiConfig.fallbackModels) {
       try {
         final model = GenerativeModel(
@@ -167,9 +170,13 @@ $cleanText
         return _parseJsonResponse(responseText, cleanText, cycle);
       } on TimeoutException {
         debugPrint('Gemini model $modelName timed out, trying fallback...');
+        lastErrorMsg = 'Délai dépassé (connexion lente ou serveur occupé).';
         continue;
       } on SimplifyParseException {
         rethrow;
+      } on GenerativeAIException catch (e) {
+        debugPrint('Gemini AI error with $modelName: ${e.message}');
+        lastAiException = e;
       } catch (e) {
         final errStr = e.toString().toLowerCase();
         if (errStr.contains('socketexception') ||
@@ -181,11 +188,15 @@ $cleanText
           );
         }
         debugPrint('Error with $modelName: $e');
+        lastErrorMsg = e.toString();
       }
     }
 
-    throw const SimplifyOfflineException(
-      'Impossible de joindre le serveur d\'IA. Vérifie ta connexion.',
+    if (lastAiException != null) {
+      throw SimplifyOfflineException(lastAiException.message);
+    }
+    throw SimplifyOfflineException(
+      lastErrorMsg ?? 'Impossible de joindre le serveur d\'IA. Vérifie ta connexion.',
     );
   }
 
